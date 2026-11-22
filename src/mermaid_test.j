@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: LGPL-3.0-only
 # SPDX-FileCopyrightText: Copyright (C) 2026 mplx <mplx@jennifer-lang.dev>
-# pragma-jennifer-version: >=0.26.0
+# pragma-jennifer-version: >=0.27.0
 
 /**
  * White-box tests for `mermaid.j`, run by `jennifer test src/mermaid_test.j`
@@ -138,7 +138,7 @@ func testAnUnclosedMermaidFenceIsRefused() {
 }
 
 func oversized() {
-    diagramsIn("a.md", "```mermaid\n" + strings.repeat("x", MAX_SOURCE) + "\n```\n");
+    diagramsIn("a.md", "```mermaid\n" + strings.replicate("x", MAX_SOURCE) + "\n```\n");
 }
 
 func testADiagramOverTheCapThrowsLimit() {
