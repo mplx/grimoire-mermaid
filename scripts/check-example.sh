@@ -9,7 +9,7 @@
 # Needs a Grimoire with the `files` feature (0.5.0 or later), a renderer
 # (merman-cli, or mmdr with RENDERER=mmdr), unzip and python3:
 #
-#   GRIMOIRE="$PWD/../grimoire/bin/grimoire" scripts/check-example.sh
+#   GRIMOIRE="$PWD/../../apps/grimoire/bin/grimoire" scripts/check-example.sh
 #
 # GRIMOIRE is run from a copy of the book in a temp directory, so it has to be
 # a command on PATH or an absolute path.
