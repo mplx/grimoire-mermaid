@@ -13,9 +13,9 @@ title = "Diagrams"
 description = "Three Mermaid diagrams, drawn while the book is built."
 authors = ["mplx"]
 language = "en"
+src = "docs"
 
 [build]
-src = "docs"
 out = "site"
 
 [pdf]
