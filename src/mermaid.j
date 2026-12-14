@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: LGPL-3.0-only
 # SPDX-FileCopyrightText: Copyright (C) 2026 mplx <mplx@jennifer-lang.dev>
-# pragma-jennifer-version: >=0.27.0
+# pragma-jennifer-version: >=0.29.0
 # pragma-jennifer-capability: exec
 
 /**
@@ -42,6 +42,7 @@ use encoding;
 use math;
 
 import "./pluginkit.j" as kit;
+import "./pluginwork.j" as pw;
 
 # Caps, in bytes. A diagram is a few hundred bytes of text, and a picture of
 # one a few hundred kilobytes; anything far beyond either is a mistake or an
@@ -620,7 +621,7 @@ export func replyFor(req as json.Value) {
                 ',"line":' + convert.toString($d.line) + '}');
         }
     }
-    kit.work($s.jobs, drawItem, contextOf($r.settings, $dir), $items);
+    pw.work($s.jobs, drawItem, contextOf($r.settings, $dir), $items);
     for (def c in 0..len($chapters)) {
         if (len($found[$c]) == 0) {
             continue;

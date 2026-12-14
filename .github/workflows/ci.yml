@@ -27,7 +27,7 @@ jobs:
     runs-on: ubuntu-latest
     container:
       # The official Jennifer image. `:dev` tracks main, which meets the
-      # 0.27.0 floor in deck.toml. Hardcoded because
+      # 0.29.0 floor in deck.toml. Hardcoded because
       # `container.image` does not take the `env` context.
       image: ghcr.io/jennifer-language/jennifer:dev
       # The image runs as a non-root user; the checked-out workspace belongs to

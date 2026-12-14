@@ -12,12 +12,19 @@ set -eu
 cd "$(dirname "$0")/.."
 JENNIFER=${JENNIFER:-jennifer}
 
-# src/pluginkit.j is a copy of Grimoire's kit. When a Grimoire checkout is
-# beside this one (or at GRIMOIRE_SRC), say if the copy has fallen behind it;
-# scripts/sync-kit.sh refreshes it. A warning, not a failure: CI has no checkout.
-sibling=${GRIMOIRE_SRC:-../grimoire}
-if [ -f "$sibling/src/pluginkit.j" ] && ! cmp -s "$sibling/src/pluginkit.j" src/pluginkit.j; then
-    echo "note: src/pluginkit.j differs from $sibling/src/pluginkit.j (scripts/sync-kit.sh)" >&2
+# src/pluginkit.j and src/pluginwork.j are copies of the kit of a Grimoire
+# release. When a Grimoire checkout is at ../../apps/grimoire (or GRIMOIRE_SRC), say
+# if they have fallen behind its newest tag (or GRIMOIRE_REF);
+# scripts/sync-kit.sh refreshes them. A warning, not a failure: CI has no
+# checkout.
+sibling=${GRIMOIRE_SRC:-../../apps/grimoire}
+if git -C "$sibling" rev-parse --git-dir >/dev/null 2>&1; then
+    ref=${GRIMOIRE_REF:-$(git -C "$sibling" tag --sort=-v:refname | head -n 1)}
+    for f in pluginkit.j pluginwork.j; do
+        if [ -n "$ref" ] && ! git -C "$sibling" show "$ref:src/$f" 2>/dev/null | cmp -s - "src/$f"; then
+            echo "note: src/$f differs from Grimoire $ref (scripts/sync-kit.sh)" >&2
+        fi
+    done
 fi
 SOURCES="src/mermaid.j src/mermaid_test.j bin/grimoire-mermaid"
 
