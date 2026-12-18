@@ -1,5 +1,12 @@
 # grimoire-mermaid
 
+> **Superseded** by the [shared-plugins](https://github.com/jennifer-language/shared-plugins)
+> repository, where this plugin is now `src/mermaid.j` of the `@jennifer/plugins`
+> deck. It ships with Grimoire and Cantrip: a `[preprocessor.mermaid]` table needs
+> no `command` and nothing from this repository. Its settings are in
+> [Grimoire's manual](https://grimoire.jennifer-lang.dev/docs/plugins.html#grimoire-mermaid).
+> This repository is no longer developed and will be archived.
+
 A [Grimoire](https://github.com/jennifer-language/grimoire) preprocessor that
 draws a book's `mermaid` fences as pictures while the book is built. Every
 edition shows the diagram: the site and the EPUB get an SVG, the printable book
